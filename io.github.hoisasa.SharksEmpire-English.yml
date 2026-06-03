@@ -1,9 +1,9 @@
 app-id: io.github.hoisasa.SharksEmpire-English
 runtime: org.kde.Platform
-runtime-version: "6.9"   # latest KDE runtime version (check flathub for updates)
+runtime-version: "6.10"   # latest KDE runtime version (check flathub for updates)
 sdk: org.kde.Sdk
-base: "io.qt.PySide.BaseApp"
-base-version: "6.9"
+base: io.qt.PySide.BaseApp
+base-version: "6.10"
 command: se-english
 finish-args:
   - --device=dri
@@ -11,31 +11,21 @@ finish-args:
   - --socket=fallback-x11
   - --socket=wayland
   - --socket=pulseaudio
-cleanup:
-  - "/include"
-  - "/lib/pkgconfig"
-  - "/man"
-  - "/share/doc"
-  - "/share/gtk-doc"
-  - "/share/man"
-  - "/share/pkgconfig"
-  - "*.la"
-  - "*.a"
-
+build-options:
+  env:
+    - BASEAPP_REMOVE_WEBENGINE=1
+    - BASEAPP_DISABLE_NUMPY=1
+cleanup-commands:
+  - /app/cleanup-BaseApp.sh
 modules:
-  - "python3-requirements-flat.json"
+  - python3-requirements-flat.json
   - name: sharks-empire
     buildsystem: simple
     build-commands:
-      - install -Dm644 io.github.hoisasa.SharksEmpire-English.metainfo.xml /app/share/metainfo/io.github.hoisasa.SharksEmpire-English.metainfo.xml
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t /app/share/metainfo/
       - install -Dm755 launcher.sh /app/bin/se-english
-      - install -Dm644 io.github.hoisasa.SharksEmpire-English.desktop /app/share/applications/io.github.hoisasa.SharksEmpire-English.desktop
-      - install -Dm644 hicolor/16x16/io.github.hoisasa.SharksEmpire-English.png /app/share/icons/hicolor/16x16/apps/io.github.hoisasa.SharksEmpire-English.png
-      - install -Dm644 hicolor/32x32/io.github.hoisasa.SharksEmpire-English.png /app/share/icons/hicolor/32x32/apps/io.github.hoisasa.SharksEmpire-English.png
-      - install -Dm644 hicolor/64x64/io.github.hoisasa.SharksEmpire-English.png /app/share/icons/hicolor/64x64/apps/io.github.hoisasa.SharksEmpire-English.png
-      - install -Dm644 hicolor/128x128/io.github.hoisasa.SharksEmpire-English.png /app/share/icons/hicolor/128x128/apps/io.github.hoisasa.SharksEmpire-English.png
-      - install -Dm644 hicolor/256x256/io.github.hoisasa.SharksEmpire-English.png /app/share/icons/hicolor/256x256/apps/io.github.hoisasa.SharksEmpire-English.png
-      - install -Dm644 hicolor/512x512/io.github.hoisasa.SharksEmpire-English.png /app/share/icons/hicolor/512x512/apps/io.github.hoisasa.SharksEmpire-English.png
+      - install -Dm644 ${FLATPAK_ID}.desktop -t /app/share/applications/
+      - install -Dm644 hicolor/512x512/${FLATPAK_ID}.png -t /app/share/icons/hicolor/512x512/apps/
       - mkdir -p /app/lib/se-english/assets
       - cp -r assets/audiofiles /app/lib/se-english/assets
       - cp -r assets/images /app/lib/se-english/assets
